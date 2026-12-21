@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function roomData(roomId) {
+      return get(/databases/$(database)/documents/rooms/$(roomId));
+    }
+
+    function isRoomOwner(roomId) {
+      return signedIn()
+        && roomData(roomId).data.ownerUid == request.auth.uid;
+    }
+
+    function isRoomMember(roomId) {
+      return signedIn()
+        && roomData(roomId).data.members.hasAny([request.auth.uid]);
+    }
+
+    match /rooms/{roomId} {
+      allow read: if isRoomOwner(roomId) || isRoomMember(roomId);
+
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.members.size() == 1
+        && request.resource.data.members[0] == request.auth.uid;
+
+      allow update: if isRoomOwner(roomId)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.members.size() == 2
+        && request.resource.data.members.hasAll([request.auth.uid])
+        && request.resource.data.approvedUid is string
+        && getAfter(
+          /databases/$(database)/documents/rooms/$(roomId)/joinRequests/$(request.resource.data.approvedUid)
+        ).data.status == 'approved';
+
+      allow delete: if false;
+
+      match /joinRequests/{uid} {
+        allow read: if isRoomOwner(roomId)
+          || (signedIn() && request.auth.uid == uid);
+
+        allow create: if signedIn()
+          && request.auth.uid == uid
+          && request.auth.uid != roomData(roomId).data.ownerUid
+          && roomData(roomId).data.members.size() < 2
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.status == 'pending';
+
+        allow update: if request.resource.data.uid == uid
+          && (
+            (
+              isRoomOwner(roomId)
+              && resource.data.status == 'pending'
+              && request.resource.data.status in ['approved', 'rejected']
+            )
+            || (
+              signedIn()
+              && request.auth.uid == uid
+              && resource.data.status == 'rejected'
+              && request.resource.data.status == 'pending'
+            )
+          );
+
+        allow delete: if false;
+      }
+
+      match /letters/{letterId} {
+        allow read: if isRoomMember(roomId);
+
+        allow create: if isRoomMember(roomId)
+          && request.resource.data.fromUid == request.auth.uid
+          && request.resource.data.replies is list;
+
+        allow update: if isRoomMember(roomId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replies'])
+          && request.resource.data.replies is list;
+
+        allow delete: if false;
+      }
+    }
+
+    match /wishes/{wishId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.nickname is string
+        && request.resource.data.text is string
+        && request.resource.data.fruit is string;
+
+      allow update: if false;
+
+      allow delete: if signedIn()
+        && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}

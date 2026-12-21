@@ -1,0 +1,54 @@
+<svg width="440" height="225" viewBox="0 0 440 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>은뉴뉴 행운샵 배너</title>
+  <path d="M55 188 A165 165 0 0 1 385 188" stroke="#F8C8D8" stroke-width="19" stroke-linecap="round"/>
+  <path d="M74 188 A146 146 0 0 1 366 188" stroke="#FFF0B8" stroke-width="19" stroke-linecap="round"/>
+  <path d="M93 188 A127 127 0 0 1 347 188" stroke="#C8EEDB" stroke-width="19" stroke-linecap="round"/>
+  <path d="M112 188 A108 108 0 0 1 328 188" stroke="#D8CCF5" stroke-width="19" stroke-linecap="round"/>
+
+  <g transform="translate(88, 134)">
+    <circle cx="0" cy="-10" r="8" fill="#FFE0EA"/>
+    <circle cx="10" cy="-2" r="8" fill="#FFE0EA"/>
+    <circle cx="6" cy="10" r="8" fill="#FFE0EA"/>
+    <circle cx="-6" cy="10" r="8" fill="#FFE0EA"/>
+    <circle cx="-10" cy="-2" r="8" fill="#FFE0EA"/>
+    <circle cx="0" cy="0" r="6.5" fill="#FFF0A6"/>
+  </g>
+
+  <g transform="translate(352, 128)">
+    <circle cx="0" cy="-9" r="7.5" fill="#FFF5C4"/>
+    <circle cx="9" cy="-2" r="7.5" fill="#FFF5C4"/>
+    <circle cx="5" cy="9" r="7.5" fill="#FFF5C4"/>
+    <circle cx="-5" cy="9" r="7.5" fill="#FFF5C4"/>
+    <circle cx="-9" cy="-2" r="7.5" fill="#FFF5C4"/>
+    <circle cx="0" cy="0" r="6" fill="#F8B4C8"/>
+  </g>
+
+  <g fill="#FFFFFF" opacity="0.97">
+    <circle cx="60" cy="186" r="24"/><circle cx="92" cy="178" r="28"/><circle cx="124" cy="186" r="20"/>
+    <circle cx="316" cy="186" r="20"/><circle cx="348" cy="176" r="28"/><circle cx="380" cy="186" r="24"/>
+  </g>
+
+  <g>
+    <path d="M220 144 Q222 172 210 192" stroke="#6FB890" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="195" cy="94" r="29" fill="#9AD7B4"/>
+    <circle cx="245" cy="94" r="29" fill="#9AD7B4"/>
+    <circle cx="195" cy="138" r="29" fill="#82C9A0"/>
+    <circle cx="245" cy="138" r="29" fill="#82C9A0"/>
+    <ellipse cx="184" cy="82" rx="8.5" ry="5" fill="#C8F0DA" transform="rotate(-30 184 82)"/>
+    <ellipse cx="234" cy="82" rx="8.5" ry="5" fill="#C8F0DA" transform="rotate(-30 234 82)"/>
+    <circle cx="220" cy="116" r="25" fill="#B6E5CA"/>
+    <circle cx="211" cy="113" r="3.7" fill="#3D3535"/>
+    <circle cx="229" cy="113" r="3.7" fill="#3D3535"/>
+    <circle cx="212.2" cy="111.8" r="1.2" fill="#FFFFFF"/>
+    <circle cx="230.2" cy="111.8" r="1.2" fill="#FFFFFF"/>
+    <ellipse cx="202" cy="120" rx="5.2" ry="3.2" fill="#F8A8BE" opacity="0.85"/>
+    <ellipse cx="238" cy="120" rx="5.2" ry="3.2" fill="#F8A8BE" opacity="0.85"/>
+    <path d="M214 120 Q220 127 226 120" stroke="#3D3535" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <path d="M132 106 C132 100 124 98 124 104 C124 109 132 114 132 114 C132 114 140 109 140 104 C140 98 132 100 132 106 Z" fill="#F8B4C8"/>
+  <path d="M308 102 C308 96 300 94 300 100 C300 105 308 110 308 110 C308 110 316 105 316 100 C316 94 308 96 308 102 Z" fill="#F8B4C8"/>
+  <path d="M156 54 L159 63 L168 66 L159 69 L156 78 L153 69 L144 66 L153 63 Z" fill="#F6D57A"/>
+  <path d="M286 50 L289 58 L297 61 L289 64 L286 72 L283 64 L275 61 L283 58 Z" fill="#F8B4C8"/>
+  <path d="M342 82 L344 88 L350 90 L344 92 L342 98 L340 92 L334 90 L340 88 Z" fill="#9AD7B4"/>
+</svg>

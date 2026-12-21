@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>은뉴뉴 행운샵 — 비밀 편지함 · 자수정 운세 · 행운의 나무</title>
+  <meta property="og:image" content="https://secret-letter-tree.web.app/images/banner.svg" />
+  <meta name="twitter:image" content="https://secret-letter-tree.web.app/images/banner.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #FFFDF9;
+      --bg-soft: #FAF6F0;
+      --surface: #FFFFFF;
+      --pastel-pink: #FDECEF;
+      --pastel-pink-deep: #F4C4CE;
+      --pastel-lavender: #F2EEFB;
+      --pastel-lavender-deep: #CBBCE8;
+      --pastel-amethyst: #B79CE0;
+      --pastel-butter: #FFF7D6;
+      --pastel-mint: #E8F6F1;
+      --pastel-mint-deep: #9AD7B4;
+      --text-main: #3D3535;
+      --text-sub: #7A6E6E;
+      --text-light: #A89C9C;
+      --accent: #E28CA3;
+      --accent-hover: #D4758E;
+      --border-soft: rgba(61, 53, 53, 0.09);
+      --shadow-sm: 0 6px 20px rgba(180, 150, 155, 0.14);
+      --shadow-md: 0 14px 40px rgba(180, 150, 155, 0.18);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(253, 236, 239, 0.9) 0%, transparent 38%),
+        radial-gradient(circle at 90% 14%, rgba(242, 238, 251, 0.85) 0%, transparent 36%),
+        radial-gradient(circle at 16% 72%, rgba(232, 246, 241, 0.8) 0%, transparent 38%),
+        radial-gradient(circle at 84% 82%, rgba(255, 247, 214, 0.7) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #E8F6F1, #FDECEF);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(226, 140, 163, 0.25);
+    }
+
+    .brand-text {
+      font-family: 'Gowun Batang', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--accent-hover); }
+
+    .room-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pastel-butter);
+      color: #7B6320;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(243, 223, 147, 0.7);
+    }
+
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 46px 24px 24px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--pastel-pink);
+      color: var(--accent-hover);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Gowun Batang', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.3;
+      margin-bottom: 14px;
+      color: var(--accent-hover);
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: var(--text-sub);
+      font-size: 0.98rem;
+    }
+
+    .hero-illustration {
+      max-width: 440px;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 12px 26px rgba(154, 215, 180, 0.28));
+    }
+
+    .guide-grid {
+      max-width: 980px;
+      margin: 0 auto 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+
+    .guide-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s;
+    }
+
+    .guide-card:hover { transform: translateY(-4px); }
+
+    .guide-step {
+      display: inline-block;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .guide-card.s1 .guide-step { background: var(--pastel-pink); color: #C25E79; }
+    .guide-card.s2 .guide-step { background: var(--pastel-lavender); color: #6B50A3; }
+    .guide-card.s3 .guide-step { background: var(--pastel-mint); color: #2E7A52; }
+
+    .guide-card h3 { font-family: 'Gowun Batang', serif; font-size: 1.08rem; margin-bottom: 6px; }
+    .guide-card p { font-size: 0.84rem; color: var(--text-sub); margin: 0; line-height: 1.5; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-5deg); }
+      50% { transform: translate(-50%, -50%) rotate(5deg); }
+    }
+
+    /* 🔀 카드 섞기(Shuffle) 애니메이션 */
+    @keyframes shuffleLeft {
+      0% { transform: translateX(0) rotate(0deg); z-index: 1; }
+      25% { transform: translateX(170px) rotate(8deg) scale(1.04); z-index: 3; }
+      55% { transform: translateX(85px) rotate(-6deg) scale(0.98); z-index: 1; }
+      80% { transform: translateX(170px) rotate(4deg); z-index: 2; }
+      100% { transform: translateX(0) rotate(0deg); z-index: 1; }
+    }
+
+    @keyframes shuffleCenter {
+      0% { transform: translateX(0) rotate(0deg); z-index: 2; }
+      25% { transform: translateX(-120px) rotate(-10deg) scale(0.96); z-index: 1; }
+      55% { transform: translateX(120px) rotate(10deg) scale(1.04); z-index: 3; }
+      80% { transform: translateX(-40px) rotate(-4deg); z-index: 2; }
+      100% { transform: translateX(0) rotate(0deg); z-index: 2; }
+    }
+
+    @keyframes shuffleRight {
+      0% { transform: translateX(0) rotate(0deg); z-index: 1; }
+      25% { transform: translateX(-170px) rotate(-8deg) scale(1.03); z-index: 2; }
+      55% { transform: translateX(-85px) rotate(6deg) scale(0.97); z-index: 3; }
+      80% { transform: translateX(-170px) rotate(-4deg); z-index: 1; }
+      100% { transform: translateX(0) rotate(0deg); z-index: 1; }
+    }
+
+    .tarot-card.shuffling-0 { animation: shuffleLeft 0.78s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+    .tarot-card.shuffling-1 { animation: shuffleCenter 0.78s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+    .tarot-card.shuffling-2 { animation: shuffleRight 0.78s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+
+    .clover-float { animation: floatSlow 3.4s ease-in-out infinite; transform-origin: center; }
+    .sparkle-anim { animation: twinkle 2.3s ease-in-out infinite; transform-origin: center; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 24px 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .invite-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+      background: linear-gradient(135deg, var(--bg-soft), var(--pastel-butter));
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 24px;
+    }
+
+    .privacy-note {
+      margin: -10px 0 18px;
+      color: var(--text-sub);
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
+    .invite-code-wrap {
+      position: relative;
+    }
+
+    .invite-code-wrap .input-field {
+      padding-left: 46px;
+      padding-right: 96px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #FFFDF9, var(--pastel-pink));
+    }
+
+    .invite-envelope {
+      position: absolute;
+      left: 14px;
+      bottom: 10px;
+      font-size: 1.15rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .invite-code-pill {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(244, 196, 206, 0.42);
+      color: #9A5A68;
+      font-size: 0.72rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .room-status {
+      margin: -10px 0 18px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--pastel-mint);
+      color: #3D7A58;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .room-status.error {
+      background: var(--pastel-pink);
+      color: #9A4E64;
+    }
+
+    .join-requests-panel {
+      margin: -10px 0 24px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--pastel-lavender);
+      border: 1px solid rgba(183, 156, 224, 0.28);
+    }
+
+    .join-requests-title {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #5A4785;
+    }
+
+    .join-request-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px dashed rgba(90, 71, 133, 0.22);
+    }
+
+    .join-request-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .form-label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
+
+    .input-field, .textarea-field {
+      width: 100%;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .input-field:focus, .textarea-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(226, 140, 163, 0.18);
+    }
+
+    .textarea-field { min-height: 110px; resize: vertical; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(226, 140, 163, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    .btn-purple {
+      background: #9B7ED9;
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(155, 126, 217, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-purple:hover { background: #8465C9; transform: translateY(-2px); }
+    .btn-purple:disabled { opacity: 0.6; cursor: wait; }
+
+    .section-tag {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title { font-family: 'Gowun Batang', serif; font-size: 1.6rem; margin-bottom: 18px; }
+
+    .letter-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .letter-title-row .section-title {
+      margin-bottom: 0;
+    }
+
+    .cupid-baby {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(226, 140, 163, 0.18));
+      animation: cupid-baby-float 3.2s ease-in-out infinite;
+    }
+
+    @keyframes cupid-baby-float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+
+    .letter-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+
+    .letter-form {
+      background: var(--pastel-pink);
+      padding: 22px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid rgba(244, 196, 206, 0.45);
+      box-shadow: 0 10px 26px rgba(180, 150, 155, 0.11);
+    }
+
+    .letter-list { display: flex; flex-direction: column; gap: 14px; max-height: 520px; overflow-y: auto; }
+
+    .letter-item {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .letter-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(180, 150, 155, 0.18);
+    }
+
+    .letter-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pastel-pink-deep), var(--pastel-butter), var(--pastel-mint-deep));
+      opacity: 0.72;
+    }
+
+    .letter-item::after {
+      content: '💌';
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      font-size: 1.05rem;
+      opacity: 0.16;
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .letter-empty {
+      text-align: center;
+      color: #A89C9C;
+      padding: 30px 18px;
+    }
+
+    .empty-envelope {
+      display: block;
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 5px 8px rgba(226, 140, 163, 0.18));
+      animation: empty-envelope-breathe 2.8s ease-in-out infinite;
+    }
+
+    @keyframes empty-envelope-breathe {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    .letter-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-light); margin-bottom: 8px; }
+
+    .letter-meta .letter-badge::before {
+      content: '✉';
+      margin-right: 5px;
+      opacity: 0.72;
+    }
+
+    .meta-date {
+      color: #9A8D8D;
+      font-size: 11px;
+      opacity: 0.72;
+      white-space: nowrap;
+    }
+
+    .letter-badge {
+      background: var(--pastel-mint);
+      color: #3D7A58;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.76rem;
+    }
+
+    .letter-content { font-family: 'Gowun Batang', serif; white-space: pre-wrap; margin-bottom: 12px; }
+
+    .reply-box { background: var(--bg-soft); border-radius: 12px; padding: 12px; font-size: 0.86rem; }
+    .reply-item { padding: 5px 0; border-bottom: 1px dashed rgba(61,53,53,0.1); }
+    .reply-item:last-child { border-bottom: none; }
+    .reply-form { display: flex; gap: 8px; margin-top: 8px; }
+
+    .reply-input {
+      flex: 1;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      background: #fff;
+    }
+
+    .reply-btn {
+      border: none;
+      background: var(--pastel-mint-deep);
+      color: #26593D;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .fortune-section {
+      background: linear-gradient(135deg, #F3EEFC 0%, #FDECEF 55%, #F2EEFB 100%);
+      text-align: center;
+      padding: 48px 28px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 2px solid #EAE0FA;
+    }
+
+    .amethyst-header { display: flex; justify-content: center; margin-bottom: 6px; }
+
+    .fortune-cards-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 26px 0 24px;
+      perspective: 900px;
+      position: relative;
+    }
+
+    .tarot-card {
+      width: 150px;
+      height: 210px;
+      background: linear-gradient(160deg, #D9CAF5 0%, #B79CE0 60%, #9E7FD1 100%);
+      border-radius: 18px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 10px 24px rgba(120, 90, 175, 0.25);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.3s ease;
+    }
+
+    .tarot-card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+      box-shadow: 0 16px 32px rgba(120, 90, 175, 0.35);
+    }
+
+    .tarot-card.picked {
+      background: #FFFFFF;
+      border-color: #CBBCE8;
+      color: var(--text-main);
+      transform: scale(1.06);
+      padding: 16px 12px;
+    }
+
+    .tarot-card.dimmed { opacity: 0.45; transform: scale(0.95); }
+
+    .tarot-label { font-family: 'Quicksand', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; margin-top: 8px; }
+
+    .fortune-result-box {
+      max-width: 500px;
+      margin: 0 auto 20px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #E8DDFB;
+    }
+
+    .fortune-result-msg { font-family: 'Gowun Batang', serif; font-size: 1.12rem; color: var(--text-main); margin-bottom: 6px; }
+    .fortune-result-sub { font-size: 0.84rem; color: #6B50A3; font-weight: 500; }
+
+    .wish-section { background: linear-gradient(180deg, #FFFDF7 0%, #F1FAF4 100%); border: 2px solid #E2F2E8; }
+
+    .wish-form { display: grid; grid-template-columns: 160px 1fr auto; gap: 10px; margin-bottom: 12px; }
+
+    .fruit-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(154, 215, 180, 0.4);
+    }
+
+    .fruit-picker-label { font-size: 0.84rem; font-weight: 600; color: var(--text-sub); margin-right: 4px; }
+
+    .fruit-option {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background: #fff;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(150, 150, 150, 0.12);
+      transition: transform 0.18s, border-color 0.18s, background 0.18s;
+    }
+
+    .fruit-option:hover { transform: translateY(-2px) scale(1.08); }
+
+    .fruit-option.selected {
+      border-color: var(--accent);
+      background: var(--pastel-pink);
+      transform: scale(1.12);
+      box-shadow: 0 5px 14px rgba(226, 140, 163, 0.3);
+    }
+
+    .tree-hint { text-align: center; font-size: 0.88rem; color: var(--text-sub); margin-bottom: 14px; }
+
+    .tree-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: 430px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 25%, #FFFFFF 0%, #EAF6EE 65%, #DDF0E4 100%);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid rgba(154, 215, 180, 0.35);
+      box-shadow: inset 0 6px 20px rgba(154, 215, 180, 0.16);
+    }
+
+    .tree-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .fruit-layer { position: absolute; inset: 0; z-index: 2; }
+
+    /* 🍑 겉 흰색 배경·테두리 제거 — 과일만 깔끔하게 달림 */
+    .fruit-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 2.35rem;
+      line-height: 1;
+      cursor: pointer;
+      filter: drop-shadow(0 5px 6px rgba(70, 100, 80, 0.28));
+      animation: sway 3.4s ease-in-out infinite;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .fruit-btn:hover {
+      animation: none;
+      transform: translate(-50%, -58%) scale(1.24);
+      filter: drop-shadow(0 8px 12px rgba(226, 140, 163, 0.42));
+    }
+
+    .fruit-btn::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 2px;
+      height: 9px;
+      background: #8D6E63;
+      border-radius: 2px;
+      transform: translateX(-50%);
+    }
+
+    .wish-count-badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: #fff;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      color: #3D7A58;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 53, 53, 0.35);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal-card {
+      background: #FFFDF9;
+      border-radius: 26px;
+      padding: 30px 26px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(61, 53, 53, 0.2);
+      border: 3px solid var(--pastel-pink);
+    }
+
+    .modal-fruit { font-size: 2.8rem; margin-bottom: 10px; }
+    .modal-text { font-family: 'Gowun Batang', serif; font-size: 1.15rem; color: var(--text-main); margin-bottom: 14px; word-break: keep-all; }
+    .modal-meta { font-size: 0.84rem; color: var(--text-sub); margin-bottom: 20px; }
+    .modal-actions { display: flex; justify-content: center; gap: 10px; }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--text-sub);
+      border: 1px solid var(--border-soft);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    footer { text-align: center; padding: 32px 20px 56px; color: var(--text-light); font-size: 0.84rem; }
+
+    @media (max-width: 820px) {
+      .guide-grid, .invite-bar, .letter-grid, .wish-form { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .section-card { padding: 24px 18px; }
+      .cupid-baby { width: 64px; height: 64px; }
+      .tree-stage { height: 360px; }
+      .fruit-btn { font-size: 2rem; }
+      .tarot-card { width: 112px; height: 165px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand-logo">
+        <div class="brand-badge">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <circle cx="24" cy="24" r="13" fill="#9AD7B4"/>
+            <circle cx="40" cy="24" r="13" fill="#9AD7B4"/>
+            <circle cx="24" cy="40" r="13" fill="#82C9A0"/>
+            <circle cx="40" cy="40" r="13" fill="#82C9A0"/>
+            <circle cx="32" cy="32" r="5" fill="#FFF7D6"/>
+          </svg>
+        </div>
+        <span class="brand-text">은뉴뉴 행운샵</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#letters">비밀 편지함</a></li>
+        <li><a href="#fortune">자수정 운세</a></li>
+        <li><a href="#wishes">행운의 나무</a></li>
+      </ul>
+      <div class="room-pill" id="roomBadge">🔑 코드: EUN-777</div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-illustration">
+      <svg viewBox="0 0 440 225" width="100%" style="height:auto;" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M55 188 A165 165 0 0 1 385 188" stroke="#F8C8D8" stroke-width="19" stroke-linecap="round"/>
+        <path d="M74 188 A146 146 0 0 1 366 188" stroke="#FFF0B8" stroke-width="19" stroke-linecap="round"/>
+        <path d="M93 188 A127 127 0 0 1 347 188" stroke="#C8EEDB" stroke-width="19" stroke-linecap="round"/>
+        <path d="M112 188 A108 108 0 0 1 328 188" stroke="#D8CCF5" stroke-width="19" stroke-linecap="round"/>
+
+        <g transform="translate(88, 134)">
+          <circle cx="0" cy="-10" r="8" fill="#FFE0EA"/>
+          <circle cx="10" cy="-2" r="8" fill="#FFE0EA"/>
+          <circle cx="6" cy="10" r="8" fill="#FFE0EA"/>
+          <circle cx="-6" cy="10" r="8" fill="#FFE0EA"/>
+          <circle cx="-10" cy="-2" r="8" fill="#FFE0EA"/>
+          <circle cx="0" cy="0" r="6.5" fill="#FFF0A6"/>
+        </g>
+
+        <g transform="translate(352, 128)">
+          <circle cx="0" cy="-9" r="7.5" fill="#FFF5C4"/>
+          <circle cx="9" cy="-2" r="7.5" fill="#FFF5C4"/>
+          <circle cx="5" cy="9" r="7.5" fill="#FFF5C4"/>
+          <circle cx="-5" cy="9" r="7.5" fill="#FFF5C4"/>
+          <circle cx="-9" cy="-2" r="7.5" fill="#FFF5C4"/>
+          <circle cx="0" cy="0" r="6" fill="#F8B4C8"/>
+        </g>
+
+        <g fill="#FFFFFF" opacity="0.97">
+          <circle cx="60" cy="186" r="24"/><circle cx="92" cy="178" r="28"/><circle cx="124" cy="186" r="20"/>
+          <circle cx="316" cy="186" r="20"/><circle cx="348" cy="176" r="28"/><circle cx="380" cy="186" r="24"/>
+        </g>
+
+        <g class="clover-float">
+          <path d="M220 144 Q222 172 210 192" stroke="#6FB890" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="195" cy="94" r="29" fill="#9AD7B4"/>
+          <circle cx="245" cy="94" r="29" fill="#9AD7B4"/>
+          <circle cx="195" cy="138" r="29" fill="#82C9A0"/>
+          <circle cx="245" cy="138" r="29" fill="#82C9A0"/>
+          <ellipse cx="184" cy="82" rx="8.5" ry="5" fill="#C8F0DA" transform="rotate(-30 184 82)"/>
+          <ellipse cx="234" cy="82" rx="8.5" ry="5" fill="#C8F0DA" transform="rotate(-30 234 82)"/>
+          <circle cx="220" cy="116" r="25" fill="#B6E5CA"/>
+          <circle cx="211" cy="113" r="3.7" fill="#3D3535"/>
+          <circle cx="229" cy="113" r="3.7" fill="#3D3535"/>
+          <circle cx="212.2" cy="111.8" r="1.2" fill="#FFFFFF"/>
+          <circle cx="230.2" cy="111.8" r="1.2" fill="#FFFFFF"/>
+          <ellipse cx="202" cy="120" rx="5.2" ry="3.2" fill="#F8A8BE" opacity="0.85"/>
+          <ellipse cx="238" cy="120" rx="5.2" ry="3.2" fill="#F8A8BE" opacity="0.85"/>
+          <path d="M214 120 Q220 127 226 120" stroke="#3D3535" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <path d="M132 106 C132 100 124 98 124 104 C124 109 132 114 132 114 C132 114 140 109 140 104 C140 98 132 100 132 106 Z" fill="#F8B4C8"/>
+        <path d="M308 102 C308 96 300 94 300 100 C300 105 308 110 308 110 C308 110 316 105 316 100 C316 94 308 96 308 102 Z" fill="#F8B4C8"/>
+        <path class="sparkle-anim" d="M156 54 L159 63 L168 66 L159 69 L156 78 L153 69 L144 66 L153 63 Z" fill="#F6D57A"/>
+        <path class="sparkle-anim" style="animation-delay:0.8s" d="M286 50 L289 58 L297 61 L289 64 L286 72 L283 64 L275 61 L283 58 Z" fill="#F8B4C8"/>
+        <path class="sparkle-anim" style="animation-delay:1.4s" d="M342 82 L344 88 L350 90 L344 92 L342 98 L340 92 L334 90 L340 88 Z" fill="#9AD7B4"/>
+      </svg>
+    </div>
+
+    <div class="hero-eyebrow">EUNNYUNYU LUCKY SHOP</div>
+    <h1>은뉴뉴 행운샵에 오신 것을 환영해요</h1>
+    <p>
+      소중한 사람과 마음을 나누는 작은 행운 상점입니다.
+      <strong>비밀 코드로 편지를 주고받고</strong>, <strong>자수정 운세 카드를 뽑아보고</strong>,
+      <strong>행운의 나무에 소원 과일</strong>을 달아보세요.
+    </p>
+
+    <div class="guide-grid">
+      <a href="#letters" class="guide-card s1">
+        <span class="guide-step">STEP 01 · 비밀 편지</span>
+        <h3>코드로 열고 편지 쓰기</h3>
+        <p>초대 코드와 닉네임을 적용한 뒤, 서로에게만 보이는 편지를 쓰고 답장을 남겨요.</p>
+      </a>
+      <a href="#fortune" class="guide-card s2">
+        <span class="guide-step">STEP 02 · 자수정 운세</span>
+        <h3>카드 한 장 뽑아보기</h3>
+        <p>자수정 기운이 담긴 3장의 카드 중 마음에 드는 카드를 골라 오늘의 운세를 확인해요.</p>
+      </a>
+      <a href="#wishes" class="guide-card s3">
+        <span class="guide-step">STEP 03 · 행운의 나무</span>
+        <h3>과일 골라 소원 달기</h3>
+        <p>원하는 과일을 선택해 소원을 적으면 나무에 달려요. 과일을 클릭하면 소원이 열려요.</p>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="letters" class="section-card">
+      <span class="section-tag">Private Room & Letters</span>
+      <div class="letter-title-row">
+        <h2 class="section-title">비밀 코드 입장 & 편지함</h2>
+        <img class="cupid-baby" src="images/cupid-baby.svg" alt="귀여운 큐피드 일러스트" />
+      </div>
+
+      <div class="invite-bar">
+        <div class="invite-code-wrap">
+          <label class="form-label" for="roomCodeInput">비밀 초대 코드</label>
+          <span class="invite-envelope" aria-hidden="true">💌</span>
+          <input type="text" id="roomCodeInput" class="input-field" value="EUN-777" placeholder="예: EUN-777" />
+          <span class="invite-code-pill" aria-hidden="true">SECRET</span>
+        </div>
+        <div>
+          <label class="form-label" for="myNicknameInput">내 닉네임</label>
+          <input type="text" id="myNicknameInput" class="input-field" value="은뉴뉴" placeholder="예: 은뉴뉴" />
+        </div>
+        <button type="button" class="btn-primary" onclick="applyRoom()">코드 적용</button>
+      </div>
+
+      <p class="privacy-note">Firebase 연결에 실패하면 이 브라우저의 localStorage에 임시 저장됩니다. localStorage는 같은 기기·브라우저에서 읽을 수 있으므로 실제 비공개 전송이 아닙니다.</p>
+
+      <div class="room-status" id="roomStatus" role="status">Firebase 연결 준비 중...</div>
+
+      <div class="join-requests-panel" id="joinRequestsPanel" hidden>
+        <div class="join-requests-title">초대 승인 대기 중인 사람</div>
+        <div id="joinRequestsList"></div>
+      </div>
+
+      <div class="letter-grid">
+        <form class="letter-form" id="letterForm">
+          <div>
+            <label class="form-label" for="letterTo">받는 사람 닉네임</label>
+            <input type="text" id="letterTo" class="input-field" placeholder="예: 상대방 닉네임" required />
+          </div>
+          <div>
+            <label class="form-label" for="letterContent">편지 내용</label>
+            <textarea id="letterContent" class="textarea-field" placeholder="이 코드로 입장한 상대에게만 보이는 편지를 적어보세요..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">비밀 편지 보내기</button>
+        </form>
+
+        <div class="letter-list" id="letterList"></div>
+      </div>
+    </section>
+
+    <section id="fortune" class="fortune-section">
+      <div class="amethyst-header">
+        <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+          <g transform="translate(18, 8)">
+            <polygon points="22,0 42,26 30,62 14,62 2,26" fill="#B79CE0"/>
+            <polygon points="22,0 42,26 22,30" fill="#DDD0F7"/>
+            <polygon points="22,0 2,26 22,30" fill="#9E7FD1"/>
+            <polygon points="22,30 42,26 30,62" fill="#CBBCE8"/>
+            <polygon points="22,30 2,26 14,62" fill="#8C6DC0"/>
+          </g>
+          <path class="sparkle-anim" d="M12 18 L14 23 L19 25 L14 27 L12 32 L10 27 L5 25 L10 23 Z" fill="#FFF0A6"/>
+          <path class="sparkle-anim" style="animation-delay:0.7s" d="M68 16 L70 21 L75 23 L70 25 L68 30 L66 25 L61 23 L66 21 Z" fill="#F8B4C8"/>
+        </svg>
+      </div>
+      <span class="section-tag" style="color:#7A5BB5;">Amethyst Card Reading</span>
+      <h2 class="section-title" style="margin-bottom:8px;">자수정 오늘의 운세 카드</h2>
+      <p style="color:var(--text-sub); font-size:0.92rem;">아래 3장의 자수정 카드 중 하나를 골라 클릭해 보세요!</p>
+
+      <div class="fortune-cards-row" id="fortuneCardsRow">
+        <button type="button" class="tarot-card" onclick="pickFortuneCard(0)">
+          <span style="font-size:2.1rem;">🔮</span>
+          <span class="tarot-label">CARD I</span>
+        </button>
+        <button type="button" class="tarot-card" onclick="pickFortuneCard(1)">
+          <span style="font-size:2.1rem;">🔮</span>
+          <span class="tarot-label">CARD II</span>
+        </button>
+        <button type="button" class="tarot-card" onclick="pickFortuneCard(2)">
+          <span style="font-size:2.1rem;">🔮</span>
+          <span class="tarot-label">CARD III</span>
+        </button>
+      </div>
+
+      <div class="fortune-result-box">
+        <div class="fortune-result-msg" id="fortuneMessage">마음이 이끌리는 자수정 카드를 한 장 뽑아보세요.</div>
+        <div class="fortune-result-sub" id="fortuneLucky">오늘의 행운 컬러와 아이템이 함께 공개됩니다.</div>
+      </div>
+
+      <button type="button" class="btn-purple" id="shuffleBtn" onclick="resetFortuneCards()">🔄 카드 다시 섞기</button>
+    </section>
+
+    <section id="wishes" class="section-card wish-section">
+      <span class="section-tag">Lucky Wish Tree</span>
+      <h2 class="section-title">🌳 행운의 소원 나무</h2>
+
+      <form class="wish-form" id="wishForm">
+        <input type="text" id="wishNickname" class="input-field" placeholder="닉네임 (예: 은뉴뉴)" required />
+        <input type="text" id="wishInput" class="input-field" placeholder="소원을 적고 아래에서 과일을 골라보세요!" required />
+        <button type="submit" class="btn-primary" id="wishSubmitBtn">과일 달기 🍑</button>
+      </form>
+
+      <div class="fruit-picker" id="fruitPicker">
+        <span class="fruit-picker-label">과일 선택:</span>
+        <button type="button" class="fruit-option selected" data-fruit="🍑" onclick="selectFruit(this)">🍑</button>
+        <button type="button" class="fruit-option" data-fruit="🍎" onclick="selectFruit(this)">🍎</button>
+        <button type="button" class="fruit-option" data-fruit="🍋" onclick="selectFruit(this)">🍋</button>
+        <button type="button" class="fruit-option" data-fruit="🍓" onclick="selectFruit(this)">🍓</button>
+        <button type="button" class="fruit-option" data-fruit="🍊" onclick="selectFruit(this)">🍊</button>
+        <button type="button" class="fruit-option" data-fruit="🍇" onclick="selectFruit(this)">🍇</button>
+        <button type="button" class="fruit-option" data-fruit="🍐" onclick="selectFruit(this)">🍐</button>
+      </div>
+
+      <div class="tree-hint">나무에 열린 과일을 클릭하면 소원을 볼 수 있어요!</div>
+
+      <div class="tree-stage">
+        <svg class="tree-svg" viewBox="0 0 680 430" preserveAspectRatio="xMidYMid meet" fill="none">
+          <ellipse cx="340" cy="422" rx="340" ry="52" fill="#CBEBD6"/>
+          <ellipse cx="340" cy="432" rx="280" ry="42" fill="#B6E2C5"/>
+          <path d="M312 402 Q316 320 308 260 L372 260 Q364 320 368 402 Z" fill="#C9A88F"/>
+          <path d="M332 290 Q300 265 270 245" stroke="#B6937A" stroke-width="14" stroke-linecap="round"/>
+          <path d="M348 290 Q384 265 412 242" stroke="#B6937A" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="240" cy="215" r="78" fill="#A6DFBD"/>
+          <circle cx="440" cy="215" r="78" fill="#A6DFBD"/>
+          <circle cx="280" cy="135" r="82" fill="#9AD7B4"/>
+          <circle cx="400" cy="135" r="82" fill="#9AD7B4"/>
+          <circle cx="340" cy="108" r="86" fill="#B3E8C8"/>
+          <circle cx="340" cy="195" r="95" fill="#9AD7B4"/>
+          <circle cx="195" cy="168" r="56" fill="#B3E8C8"/>
+          <circle cx="485" cy="168" r="56" fill="#B3E8C8"/>
+          <circle cx="140" cy="390" r="6" fill="#F8C8D8"/>
+          <circle cx="140" cy="390" r="2.5" fill="#FFF0A6"/>
+          <circle cx="535" cy="386" r="6" fill="#FFF5C4"/>
+          <circle cx="535" cy="386" r="2.5" fill="#F8B4C8"/>
+          <circle cx="215" cy="398" r="5" fill="#FFFFFF"/>
+          <circle cx="470" cy="398" r="5" fill="#FFFFFF"/>
+        </svg>
+
+        <div class="fruit-layer" id="fruitLayer"></div>
+      </div>
+
+      <div style="text-align:center;">
+        <span class="wish-count-badge" id="wishCountBadge">열린 소원 과일: 0개</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="wishModal" aria-hidden="true" onclick="closeWishModal(event)">
+    <div class="modal-card" id="wishModalCard" role="dialog" aria-modal="true" aria-labelledby="modalText" aria-describedby="modalMeta">
+      <div class="modal-fruit" id="modalFruit">🍑</div>
+      <div class="modal-text" id="modalText"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="modalDeleteBtn">과일 따기(삭제)</button>
+        <button type="button" class="btn-primary" id="modalCloseBtn" onclick="closeWishModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 은뉴뉴 행운샵 · Secret Mail, Amethyst Fortune & Lucky Wish Tree</footer>
+
+  <script type="module">
+    import { firebaseBridge } from './firebase.js';
+
+    let roomCode = 'EUN-777';
+    let myNickname = '은뉴뉴';
+    let selectedWishId = null;
+    let selectedFruit = '🍑';
+    let fortunePicked = false;
+    let isShuffling = false;
+    let firebaseReady = false;
+    let firebaseInitPromise = null;
+    let currentRoomRole = null;
+    let firebaseLetters = null;
+    let firebaseWishes = null;
+    let roomListeners = [];
+    let roomStateListener = null;
+    let modalTrigger = null;
+
+    const FORTUNES = [
+      { emoji: '🍀', msg: '네잎클로버처럼 기분 좋은 행운이 살며시 찾아오는 날이에요.', lucky: '행운의 색: 파스텔 민트 · 행운의 아이템: 작은 거울' },
+      { emoji: '🔮', msg: '자수정처럼 맑고 차분한 에너지가 고민을 부드럽게 풀어줘요.', lucky: '행운의 색: 소프트 라벤더 · 행운의 시간: 오후 4시' },
+      { emoji: '🌈', msg: '오래 기다리던 반가운 소식이나 다정한 연락이 도착할 거예요.', lucky: '행운의 색: 블러쉬 핑크 · 행운의 행동: 먼저 인사하기' },
+      { emoji: '🍑', msg: '달콤한 과일이 익어가듯 바라던 작은 목표가 한 걸음 가까워져요.', lucky: '행운의 색: 피치 코랄 · 행운의 간식: 달콤한 디저트' },
+      { emoji: '✨', msg: '은뉴뉴의 긍정적인 에너지가 오늘 하루를 반짝이게 만들어줘요!', lucky: '행운의 색: 버터 옐로우 · 행운의 숫자: 7' }
+    ];
+
+    const FRUIT_SLOTS = [
+      { x: 50, y: 20 }, { x: 38, y: 26 }, { x: 62, y: 26 },
+      { x: 29, y: 38 }, { x: 50, y: 36 }, { x: 71, y: 38 },
+      { x: 37, y: 48 }, { x: 63, y: 48 }, { x: 26, y: 50 },
+      { x: 74, y: 50 }, { x: 47, y: 56 }, { x: 56, y: 44 },
+      { x: 43, y: 33 }, { x: 57, y: 33 }, { x: 32, y: 29 },
+      { x: 68, y: 29 }
+    ];
+
+    const SAFE_FRUIT = new Set(['🍑', '🍎', '🍋', '🍓', '🍊', '🍇', '🍐']);
+
+    function pickFortuneCard(index) {
+      if (fortunePicked || isShuffling) return;
+      fortunePicked = true;
+
+      const cards = document.querySelectorAll('.tarot-card');
+      const picked = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+
+      cards.forEach((card, idx) => {
+        if (idx === index) {
+          card.classList.add('picked');
+          card.innerHTML = `<span style="font-size:2.4rem;">${picked.emoji}</span><span class="tarot-label" style="color:#6B50A3;">오늘의 카드</span>`;
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+
+      document.getElementById('fortuneMessage').textContent = picked.msg;
+      document.getElementById('fortuneLucky').textContent = picked.lucky;
+    }
+
+    /* 🔀 섞이는 게 눈에 보이는 카드 셔플 함수 */
+    function resetFortuneCards() {
+      if (isShuffling) return;
+      isShuffling = true;
+      fortunePicked = false;
+
+      const btn = document.getElementById('shuffleBtn');
+      const labels = ['CARD I', 'CARD II', 'CARD III'];
+      const cards = document.querySelectorAll('.tarot-card');
+
+      btn.disabled = true;
+      btn.textContent = '✨ 카드를 섞는 중...';
+      document.getElementById('fortuneMessage').textContent = '자수정 카드를 열심히 섞고 있어요!';
+      document.getElementById('fortuneLucky').textContent = '잠시 후 마음에 드는 카드를 골라보세요.';
+
+      cards.forEach((card, idx) => {
+        card.classList.remove('picked', 'dimmed', 'shuffling-0', 'shuffling-1', 'shuffling-2');
+        card.innerHTML = `<span style="font-size:2.1rem;">🔮</span><span class="tarot-label">${labels[idx]}</span>`;
+        void card.offsetWidth;
+        card.classList.add(`shuffling-${idx}`);
+      });
+
+      setTimeout(() => {
+        cards.forEach((card, idx) => card.classList.remove(`shuffling-${idx}`));
+        document.getElementById('fortuneMessage').textContent = '마음이 이끌리는 자수정 카드를 한 장 뽑아보세요.';
+        document.getElementById('fortuneLucky').textContent = '오늘의 행운 컬러와 아이템이 함께 공개됩니다.';
+        btn.disabled = false;
+        btn.textContent = '🔄 카드 다시 섞기';
+        isShuffling = false;
+      }, 820);
+    }
+
+    function selectFruit(btn) {
+      document.querySelectorAll('.fruit-option').forEach(el => el.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedFruit = btn.dataset.fruit;
+      document.getElementById('wishSubmitBtn').textContent = `과일 달기 ${selectedFruit}`;
+    }
+
+    function roomKey(type) {
+      return `eunnyunyu_${roomCode.trim().toUpperCase()}_${type}`;
+    }
+
+    function readLocalStorageJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (error) {
+        console.warn(`localStorage 데이터를 읽지 못해 기본값을 사용합니다: ${key}`, error);
+        return fallback;
+      }
+    }
+
+    function getLetters() {
+      const parsed = readLocalStorageJSON(roomKey('letters'), []);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+
+    function saveLetters(data) {
+      localStorage.setItem(roomKey('letters'), JSON.stringify(data));
+    }
+
+    function getWishes() {
+      const parsed = readLocalStorageJSON(roomKey('wishes'), null);
+      if (Array.isArray(parsed)) return parsed;
+
+      return [
+        { id: 1, nickname: '은뉴뉴', text: '올해도 건강하고 웃을 일만 가득하기', date: '2026.12.21', fruit: '🍑' },
+        { id: 2, nickname: '은뉴뉴', text: '소중한 사람과 행복한 추억 많이 쌓기', date: '2026.12.21', fruit: '🍓' }
+      ];
+    }
+
+    function saveWishes(data) {
+      localStorage.setItem(roomKey('wishes'), JSON.stringify(data));
+    }
+
+    function safeFruit(value) {
+      return SAFE_FRUIT.has(value) ? value : '🍑';
+    }
+
+    function setRoomStatus(message, isError = false) {
+      const status = document.getElementById('roomStatus');
+      status.textContent = message;
+      status.classList.toggle('error', isError);
+    }
+
+    async function initializeFirebase() {
+      if (firebaseInitPromise) return firebaseInitPromise;
+
+      firebaseInitPromise = (async () => {
+        await firebaseBridge.initialize();
+        firebaseReady = true;
+        setRoomStatus('Firebase 연결 완료 · 익명 인증 활성');
+
+        firebaseBridge.listenWishes((wishes) => {
+          firebaseWishes = wishes;
+          renderWishes();
+        }, (error) => {
+          setRoomStatus(`소원 나무 연결 오류: ${error.message}`, true);
+          console.error(error);
+        });
+
+        await firebaseBridge.seedDefaultWishes();
+      })().catch((error) => {
+        firebaseReady = false;
+        setRoomStatus(`Firebase 연결 실패: ${error.message}`, true);
+        console.error(error);
+        throw error;
+      });
+
+      return firebaseInitPromise;
+    }
+
+    function clearRoomListeners() {
+      roomListeners.forEach((unsubscribe) => unsubscribe());
+      roomListeners = [];
+      if (roomStateListener) {
+        roomStateListener();
+        roomStateListener = null;
+      }
+    }
+
+    function startRoomListeners(role) {
+      clearRoomListeners();
+      currentRoomRole = role;
+      firebaseLetters = [];
+      renderLetters();
+
+      if (role === 'owner' || role === 'member') {
+        roomListeners.push(firebaseBridge.listenLetters(roomCode, (letters) => {
+          firebaseLetters = letters;
+          renderLetters();
+        }, (error) => {
+          setRoomStatus(`편지 동기화 오류: ${error.message}`, true);
+          console.error(error);
+        }));
+
+        if (role === 'owner') {
+          roomListeners.push(firebaseBridge.listenJoinRequests(roomCode, renderPendingRequests, (error) => {
+            setRoomStatus(`승인 요청 동기화 오류: ${error.message}`, true);
+            console.error(error);
+          }));
+        }
+        return;
+      }
+
+      if (role === 'pending') {
+        roomStateListener = firebaseBridge.subscribeRoomState(roomCode, 'pending', (state) => {
+          if (state.status === 'approved') {
+            setRoomStatus('초대 승인 완료 · 우체국에 입장했습니다.');
+            startRoomListeners('member');
+          } else if (state.status === 'rejected') {
+            setRoomStatus('초대 요청이 거절되었습니다. 코드를 확인하고 다시 신청해 주세요.', true);
+          }
+        }, (error) => {
+          setRoomStatus(`승인 상태 동기화 오류: ${error.message}`, true);
+          console.error(error);
+        });
+      }
+    }
+
+    function renderPendingRequests(requests) {
+      const panel = document.getElementById('joinRequestsPanel');
+      const list = document.getElementById('joinRequestsList');
+      panel.hidden = requests.length === 0;
+
+      list.innerHTML = requests.map((request) => `
+        <div class="join-request-item">
+          <span><strong>${escapeHtml(request.nickname || '익명')}</strong> 님이 입장을 요청했어요.</span>
+          <span class="join-request-actions">
+            <button type="button" class="btn-primary" data-action="approve" data-request-id="${escapeHtml(request.id)}">승인</button>
+            <button type="button" class="btn-ghost" data-action="reject" data-request-id="${escapeHtml(request.id)}">거절</button>
+          </span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('joinRequestsList').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+
+      const uid = button.dataset.requestId;
+      if (button.dataset.action === 'approve') {
+        approveRoomRequest(uid);
+      } else if (button.dataset.action === 'reject') {
+        rejectRoomRequest(uid);
+      }
+    });
+
+    async function approveRoomRequest(uid) {
+      try {
+        await firebaseBridge.approveJoinRequest(roomCode, uid);
+        setRoomStatus('초대 요청을 승인했습니다.');
+      } catch (error) {
+        setRoomStatus(`승인 실패: ${error.message}`, true);
+        console.error(error);
+      }
+    }
+
+    async function rejectRoomRequest(uid) {
+      try {
+        await firebaseBridge.rejectJoinRequest(roomCode, uid);
+        setRoomStatus('초대 요청을 거절했습니다.');
+      } catch (error) {
+        setRoomStatus(`거절 실패: ${error.message}`, true);
+        console.error(error);
+      }
+    }
+
+    async function applyRoom() {
+      roomCode = (document.getElementById('roomCodeInput').value || 'EUN-777').trim().toUpperCase();
+      myNickname = (document.getElementById('myNicknameInput').value || '은뉴뉴').trim();
+      document.getElementById('roomBadge').textContent = `🔑 코드: ${roomCode}`;
+      document.getElementById('wishNickname').value = myNickname;
+
+      try {
+        await initializeFirebase();
+        setRoomStatus('우체국 입장 확인 중...');
+        const result = await firebaseBridge.applyRoom(roomCode, myNickname);
+
+        if (result.role === 'owner') {
+          setRoomStatus('우체국 주인으로 입장했습니다. 상대의 승인 요청을 확인해 주세요.');
+        } else if (result.role === 'member') {
+          setRoomStatus('승인된 상대방으로 우체국에 입장했습니다.');
+        } else {
+          setRoomStatus('입장 요청을 보냈습니다. 우체국 주인의 승인을 기다려 주세요.');
+        }
+
+        startRoomListeners(result.role);
+      } catch (error) {
+        setRoomStatus(`우체국 입장 실패: ${error.message}`, true);
+        console.error(error);
+        firebaseLetters = null;
+        renderLetters();
+      }
+    }
+
+    function renderLetters() {
+      const list = document.getElementById('letterList');
+      const letters = firebaseReady && currentRoomRole && firebaseLetters !== null
+        ? firebaseLetters
+        : getLetters();
+      const safeLetters = letters.filter(letter => letter && typeof letter === 'object');
+
+      if (currentRoomRole === 'pending') {
+        list.innerHTML = '<div class="letter-item letter-empty"><span class="empty-envelope" aria-hidden="true">💌</span>우체국 주인의 승인을 기다리고 있어요.</div>';
+        return;
+      }
+
+      if (!safeLetters.length) {
+        list.innerHTML = `<div class="letter-item letter-empty"><span class="empty-envelope" aria-hidden="true">💌</span>코드 <strong>${escapeHtml(roomCode)}</strong> 방에 아직 편지가 없어요.<br>첫 편지를 보내보세요!</div>`;
+        return;
+      }
+
+      list.innerHTML = safeLetters.map(letter => `
+        <div class="letter-item">
+          <div class="letter-meta">
+            <span class="letter-badge">From. ${escapeHtml(letter.from)} → To. ${escapeHtml(letter.to)}</span>
+            ${renderMetaDate(letter.createdAt || letter.date)}
+          </div>
+          <div class="letter-content">${escapeHtml(letter.content)}</div>
+          <div class="reply-box">
+            ${(Array.isArray(letter.replies) ? letter.replies : [])
+              .filter(r => r && typeof r === 'object')
+              .map(r => `<div class="reply-item"><strong>${escapeHtml(r.from)}:</strong> ${escapeHtml(r.text)}</div>`).join('')}
+            <form class="reply-form" data-letter-id="${escapeHtml(letter.id)}">
+              <input type="text" class="reply-input" placeholder="${escapeHtml(myNickname)} (으)로 답장 쓰기..." required />
+              <button type="submit" class="reply-btn">답장</button>
+            </form>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('letterList').addEventListener('submit', (event) => {
+      const form = event.target.closest('.reply-form');
+      if (!form) return;
+      addReply(event, form.dataset.letterId);
+    });
+
+    document.getElementById('letterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const to = document.getElementById('letterTo').value.trim();
+      const content = document.getElementById('letterContent').value.trim();
+      if (!to || !content) return;
+
+      const now = new Date();
+      const date = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+
+      try {
+        if (firebaseReady && (currentRoomRole === 'owner' || currentRoomRole === 'member')) {
+          await firebaseBridge.addLetter(roomCode, { from: myNickname, to, content, date });
+        } else {
+          const letters = getLetters();
+          letters.unshift({ id: Date.now(), from: myNickname, to, content, date, replies: [] });
+          saveLetters(letters);
+          renderLetters();
+        }
+        document.getElementById('letterContent').value = '';
+      } catch (error) {
+        setRoomStatus(`편지 저장 실패: ${error.message}`, true);
+        console.error(error);
+      }
+    });
+
+    async function addReply(e, letterId) {
+      e.preventDefault();
+      const input = e.target.querySelector('.reply-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      try {
+        if (firebaseReady && (currentRoomRole === 'owner' || currentRoomRole === 'member')) {
+          await firebaseBridge.addReply(roomCode, letterId, { from: myNickname, text });
+        } else {
+          const letters = getLetters();
+          const target = letters.find(l => l && String(l.id) === String(letterId));
+          if (target) {
+            if (!Array.isArray(target.replies)) target.replies = [];
+            target.replies.push({ from: myNickname, text });
+            saveLetters(letters);
+            renderLetters();
+          }
+        }
+      } catch (error) {
+        setRoomStatus(`답장 저장 실패: ${error.message}`, true);
+        console.error(error);
+      }
+    }
+
+    function renderWishes() {
+      const layer = document.getElementById('fruitLayer');
+      const wishes = firebaseReady && firebaseWishes !== null
+        ? firebaseWishes
+        : getWishes();
+      const safeWishes = wishes.filter(w => w && typeof w === 'object');
+      document.getElementById('wishCountBadge').textContent = `열린 소원 과일: ${safeWishes.length}개`;
+
+      layer.innerHTML = safeWishes.map((w, idx) => {
+        const slot = FRUIT_SLOTS[idx % FRUIT_SLOTS.length];
+        const delay = (idx * 0.25).toFixed(2);
+        return `
+          <button
+            type="button"
+            class="fruit-btn"
+            style="left:${slot.x}%; top:${slot.y}%; animation-delay:${delay}s;"
+            title="클릭해서 소원 보기"
+            data-wish-id="${escapeHtml(w.id)}"
+          >${safeFruit(w.fruit)}</button>
+        `;
+      }).join('');
+    }
+
+    function openWishModal(id) {
+      const wishes = firebaseReady && firebaseWishes !== null
+        ? firebaseWishes
+        : getWishes();
+      const w = wishes.find(item => item && String(item.id) === String(id));
+      if (!w) return;
+      modalTrigger = document.activeElement;
+      selectedWishId = id;
+      document.getElementById('modalFruit').textContent = safeFruit(w.fruit);
+      document.getElementById('modalText').textContent = `"${w.text}"`;
+      const nickname = escapeHtml(w.nickname || '익명');
+      const date = renderMetaDate(w.createdAt || w.date);
+      document.getElementById('modalMeta').innerHTML = date ? `${nickname} · ${date}` : nickname;
+      document.getElementById('modalDeleteBtn').hidden =
+        firebaseReady && w.ownerUid !== firebaseBridge.getCurrentUid();
+      document.getElementById('wishModal').classList.add('open');
+      document.getElementById('wishModal').setAttribute('aria-hidden', 'false');
+      document.getElementById('modalCloseBtn').focus();
+    }
+
+    function closeWishModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('wishModal').classList.remove('open');
+      document.getElementById('wishModal').setAttribute('aria-hidden', 'true');
+      selectedWishId = null;
+      modalTrigger?.focus();
+    }
+
+    document.getElementById('fruitLayer').addEventListener('click', (event) => {
+      const button = event.target.closest('.fruit-btn');
+      if (button) openWishModal(button.dataset.wishId);
+    });
+
+    document.getElementById('modalDeleteBtn').addEventListener('click', async () => {
+      if (selectedWishId === null) return;
+
+      try {
+        if (firebaseReady) {
+          await firebaseBridge.deleteWish(selectedWishId);
+        } else {
+          saveWishes(getWishes().filter(w => String(w.id) !== String(selectedWishId)));
+          renderWishes();
+        }
+        closeWishModal();
+      } catch (error) {
+        setRoomStatus(`소원 삭제 실패: ${error.message}`, true);
+        console.error(error);
+      }
+    });
+
+    document.getElementById('wishForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nickname = (document.getElementById('wishNickname').value || myNickname).trim();
+      const text = document.getElementById('wishInput').value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const date = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+
+      try {
+        if (firebaseReady) {
+          await firebaseBridge.addWish({ nickname, text, date, fruit: selectedFruit });
+        } else {
+          const wishes = getWishes();
+          wishes.unshift({ id: Date.now(), nickname, text, date, fruit: selectedFruit });
+          saveWishes(wishes);
+          renderWishes();
+        }
+        document.getElementById('wishInput').value = '';
+      } catch (error) {
+        setRoomStatus(`소원 저장 실패: ${error.message}`, true);
+        console.error(error);
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/`/g, '&#96;');
+    }
+
+    function formatDateYMD(value) {
+      if (value === null || value === undefined || value === '') return '';
+
+      let date;
+      if (typeof value?.toDate === 'function') {
+        date = value.toDate();
+      } else if (value instanceof Date) {
+        date = new Date(value.getTime());
+      } else if (typeof value === 'number') {
+        date = new Date(value);
+      } else if (typeof value === 'string') {
+        const dotDate = /^(\d{4})\.(\d{2})\.(\d{2})$/.exec(value);
+        if (dotDate) {
+          const year = Number(dotDate[1]);
+          const month = Number(dotDate[2]);
+          const day = Number(dotDate[3]);
+          date = new Date(year, month - 1, day);
+          if (date.getFullYear() !== year ||
+              date.getMonth() !== month - 1 ||
+              date.getDate() !== day) return '';
+        } else {
+          date = new Date(value);
+        }
+      } else {
+        return '';
+      }
+
+      if (Number.isNaN(date.getTime())) return '';
+
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}.${month}.${day}`;
+    }
+
+    function renderMetaDate(value) {
+      const date = formatDateYMD(value);
+      return date ? `<time class="meta-date" datetime="${date}">${date}</time>` : '';
+    }
+
+    document.addEventListener('keydown', (event) => {
+      const modal = document.getElementById('wishModal');
+      if (!modal.classList.contains('open')) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeWishModal();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = [...document.getElementById('wishModalCard')
+        .querySelectorAll('button:not([hidden]):not([disabled])')];
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    document.getElementById('wishNickname').value = myNickname;
+    renderLetters();
+    renderWishes();
+
+    window.applyRoom = applyRoom;
+    window.pickFortuneCard = pickFortuneCard;
+    window.resetFortuneCards = resetFortuneCards;
+    window.selectFruit = selectFruit;
+    window.closeWishModal = closeWishModal;
+
+    initializeFirebase().catch(() => {});
+  </script>
+</body>
+</html>

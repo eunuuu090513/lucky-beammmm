@@ -1,0 +1,52 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>편지를 전달하는 귀여운 아기</title>
+  <defs>
+    <linearGradient id="skin" x1="90" y1="52" x2="90" y2="145" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE8DB"/>
+      <stop offset="1" stop-color="#F7CDBD"/>
+    </linearGradient>
+    <linearGradient id="envelope" x1="74" y1="102" x2="137" y2="151" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF9"/>
+      <stop offset="1" stop-color="#FDECEF"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="90" cy="90" r="82" fill="#FFF9FB"/>
+  <circle cx="90" cy="90" r="82" stroke="#F7DCE6" stroke-width="3"/>
+
+  <path d="M51 77C31 68 18 78 23 96C27 110 43 114 58 103C47 100 39 91 51 77Z" fill="#FFFDF9" stroke="#EFC8D7" stroke-width="3"/>
+  <path d="M129 77C149 68 162 78 157 96C153 110 137 114 122 103C133 100 141 91 129 77Z" fill="#FFFDF9" stroke="#EFC8D7" stroke-width="3"/>
+
+  <ellipse cx="90" cy="122" rx="34" ry="28" fill="url(#skin)"/>
+  <path d="M68 120C74 135 81 142 90 142C99 142 106 135 112 120C102 127 78 127 68 120Z" fill="#FFF7FA"/>
+
+  <ellipse cx="90" cy="79" rx="39" ry="40" fill="url(#skin)"/>
+
+  <path d="M53 72C55 45 72 31 91 31C112 31 128 46 127 73C116 62 104 58 90 59C76 59 64 63 53 72Z" fill="#A66D5A"/>
+  <path d="M55 66C45 58 48 43 59 38C69 34 79 40 82 49C70 47 62 55 55 66Z" fill="#B87B66"/>
+  <path d="M125 66C135 58 132 43 121 38C111 34 101 40 98 49C110 47 118 55 125 66Z" fill="#B87B66"/>
+
+  <ellipse cx="76" cy="82" rx="4.5" ry="6" fill="#4E3935"/>
+  <ellipse cx="104" cy="82" rx="4.5" ry="6" fill="#4E3935"/>
+  <circle cx="75" cy="80" r="1.5" fill="#FFFFFF"/>
+  <circle cx="103" cy="80" r="1.5" fill="#FFFFFF"/>
+  <ellipse cx="66" cy="94" rx="8" ry="5" fill="#F2A8B4" opacity=".7"/>
+  <ellipse cx="114" cy="94" rx="8" ry="5" fill="#F2A8B4" opacity=".7"/>
+  <path d="M82 96C86 101 94 101 98 96" stroke="#9C665A" stroke-width="2.8" stroke-linecap="round"/>
+
+  <path d="M66 112C58 108 52 112 54 121C56 129 65 131 72 125C68 123 65 118 66 112Z" fill="url(#skin)" stroke="#E7B4A8" stroke-width="2"/>
+  <path d="M114 112C122 108 128 112 126 121C124 129 115 131 108 125C112 123 115 118 114 112Z" fill="url(#skin)" stroke="#E7B4A8" stroke-width="2"/>
+
+  <g>
+    <rect x="70" y="112" width="72" height="50" rx="9" fill="url(#envelope)" stroke="#D9859B" stroke-width="3"/>
+    <path d="M74 119L105 142L138 119" stroke="#D9859B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M74 156L96 135M138 156L116 135" stroke="#E9A4B5" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M106 124C110 119 118 120 119 127C120 134 111 138 106 133C102 130 102 127 106 124Z" fill="#F5AFC2"/>
+  </g>
+
+  <path d="M70 126C62 123 57 127 59 134C61 141 68 143 74 138" fill="url(#skin)" stroke="#E7B4A8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M142 126C150 123 155 127 153 134C151 141 144 143 138 138" fill="url(#skin)" stroke="#E7B4A8" stroke-width="2" stroke-linecap="round"/>
+
+  <path d="M37 42L39.5 49.5L47 52L39.5 54.5L37 62L34.5 54.5L27 52L34.5 49.5L37 42Z" fill="#F5C660"/>
+  <path d="M145 43L147 49L153 51L147 53L145 59L143 53L137 51L143 49L145 43Z" fill="#F5AFC2"/>
+</svg>
